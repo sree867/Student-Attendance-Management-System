@@ -1,0 +1,40 @@
+class Student:
+    def __init__(self, name, roll_no):
+        self.name = name
+        self.roll_no = roll_no
+        self.attendance = 0
+
+    def mark_present(self):
+        self.attendance += 1
+
+    def display(self):
+        print(f"Name: {self.name}, Roll No: {self.roll_no}, Attendance: {self.attendance}")
+
+
+class AttendanceSystem:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, name, roll_no):
+        self.students.append(Student(name, roll_no))
+
+    def mark_attendance(self, roll_no):
+        for student in self.students:
+            if student.roll_no == roll_no:
+                student.mark_present()
+
+    def show_all(self):
+        for student in self.students:
+            student.display()
+
+
+# Main Program
+system = AttendanceSystem()
+system.add_student("Arjun", "21CS034")
+system.add_student("Priya", "21CS035")
+
+system.mark_attendance("21CS034")
+system.mark_attendance("21CS035")
+
+print("\n--- Attendance Report ---")
+system.show_all()
